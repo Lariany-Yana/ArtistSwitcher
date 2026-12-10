@@ -1,7 +1,7 @@
 .larian-yana_Artist-Switcher {
-  display: block;
-  position: relative;
-  margin: 15px;
+  position: absolute;
+  inset: 12.5px;
+  margin: 0;
   box-sizing: border-box;
 
   display: flex;
@@ -17,8 +17,9 @@
     display: block;
     position: relative;
     flex: 0 0 auto;
-    width: 400px;
-    height: 500px;
+    height: 100%;
+    width: auto;
+    min-height: 0;
     aspect-ratio: 4/5;
     border-radius: 15px;
     overflow: hidden;
@@ -60,8 +61,10 @@
     justify-content: flex-start;
     gap: 5px;
 
-    min-width: 500px;
-    height: 500px;
+    flex: 1 1 0;
+    min-width: 325px;
+    min-height: 0;
+    height: 100%;
     padding: var(--padding);
     box-sizing: border-box;
 
@@ -79,14 +82,14 @@
       margin-bottom: 15px;
 
       input {
-        width: 150px;
-        height: 30px;
+        width: 155px;
+        height: 25px;
 
         border: unset;
         border-radius: 5px;
 
         color: ivory;
-        font-size: 14px;
+        font-size: 12px;
         text-align: center;
         outline: unset;
 
@@ -103,7 +106,7 @@
       width: 100%;
       padding: 5px;
 
-      font-size: 18px;
+      font-size: 16px;
       text-align: center;
       color: ivory;
     }
@@ -113,26 +116,26 @@
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 15px;
 
       height: fit-content;
 
-      padding: 5px 7.5px;
+      padding: 2.5px 5px;
       box-sizing: border-box;
 
       background-color: #222222;
       border-radius: 5px 15px 15px 5px;
 
       span {
-        font-size: 16px;
+        font-size: 12px;
         color: ivory;
       }
     }
 
     .toggle {
-      --slider: 15px;
-      --width: 40px;
-      --height: 20px;
+      --slider: 11px;
+      --width: calc(var(--height) * 2);
+      --height: 13px;
       width: var(--width);
       height: var(--height);
       position: relative;

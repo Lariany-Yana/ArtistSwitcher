@@ -4,8 +4,9 @@ import { api } from "../../scripts/api.js";
 const NODE_NAME = "LarianYanaArtistSwitcher";
 const LIST_URL = "/larian-yana/artist-switcher/list";
 
-const NODE_MIN_WIDTH = 1000;
-const NODE_HEIGHT = 500;
+const NODE_MIN_WIDTH = 800;
+const NODE_MIN_HEIGHT = 250;
+const NODE_DEFAULT_HEIGHT = 400;
 
 const link = document.createElement("link");
 link.rel = "stylesheet";
@@ -54,15 +55,17 @@ function slug(value) {
     .replace(/[^a-z0-9]+/g, "-");
 }
 
-function enforceSize(node) {
+function enforceSize(node, initial = false) {
   const width = Math.max(node.size?.[0] ?? 0, NODE_MIN_WIDTH);
-  if (!node.size || node.size[0] !== width || node.size[1] !== NODE_HEIGHT) {
-    node.setSize([width, NODE_HEIGHT]);
+  const height = Math.max(node.size?.[1] ?? 0, initial ? NODE_DEFAULT_HEIGHT : NODE_MIN_HEIGHT);
+  if (!node.size || node.size[0] !== width || node.size[1] !== height) {
+    node.setSize([width, height]);
   }
 }
 
 function setup(node) {
   const wrapper = document.createElement("div");
+  wrapper.style.cssText = "position:relative; width:100%; height:100%; min-height:0; overflow:hidden; box-sizing:border-box;";
   wrapper.innerHTML = MARKUP;
 
   const root = wrapper.querySelector(".larian-yana_Artist-Switcher");
@@ -125,7 +128,7 @@ function setup(node) {
       applyState();
     },
 
-    getMinHeight: () => 100,
+    getMinHeight: () => NODE_MIN_HEIGHT - 50,
   });
 
   widget.serializeValue = () => raw;
@@ -223,7 +226,7 @@ app.registerExtension({
     nodeType.prototype.computeSize = function (out) {
       const size = out || [0, 0];
       size[0] = NODE_MIN_WIDTH;
-      size[1] = NODE_HEIGHT;
+      size[1] = NODE_MIN_HEIGHT;
       return size;
     };
 
@@ -231,7 +234,7 @@ app.registerExtension({
     nodeType.prototype.onResize = function (size) {
       if (size) {
         size[0] = Math.max(size[0], NODE_MIN_WIDTH);
-        size[1] = NODE_HEIGHT;
+        size[1] = Math.max(size[1], NODE_MIN_HEIGHT);
       }
       return onResize?.apply(this, arguments);
     };
@@ -251,7 +254,7 @@ app.registerExtension({
       } catch (e) {
         console.error("[ArtistSwitcher] node setup failed:", e);
       }
-      enforceSize(this);
+      enforceSize(this, true);
     };
   },
 });
